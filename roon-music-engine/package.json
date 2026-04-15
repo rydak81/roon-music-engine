@@ -1,0 +1,32 @@
+{
+  "name": "roon-music-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Background daemon that watches a music inbox, tracks processing state, and prepares files for Roon library enrichment.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "audit:library": "tsx src/tools/library-audit.ts",
+    "audit:media": "tsx src/tools/media-audit.ts",
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "execute:imports": "tsx src/tools/import-execute.ts",
+    "plan:imports": "tsx src/tools/import-plan.ts",
+    "review:sources": "tsx src/tools/source-review.ts",
+    "scan:sources": "tsx src/tools/source-scan.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "dotenv": "^16.5.0",
+    "music-metadata": "^11.9.0",
+    "pino": "^9.7.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
